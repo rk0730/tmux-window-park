@@ -1,5 +1,7 @@
 # tmux-window-park
 
+[日本語](README_ja.md)
+
 Move a running tmux window out of your tab list and bring it back into the session you are using. Its panes and their processes keep running in the same tmux server while it is parked.
 
 ## Install
