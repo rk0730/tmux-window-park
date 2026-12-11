@@ -14,12 +14,6 @@ tmux 3.2 以上が必要です。tmux サーバーの `PATH` から `fzf` を実
 set -g @plugin 'rk0730/tmux-window-park'
 ```
 
-ローカルにチェックアウトした場合は、次のパスをご自身の環境に合わせて設定ファイルに追加し、tmux の設定を再読み込みします。
-
-```tmux
-run-shell '~/path/to/tmux-window-park/window-park.tmux'
-```
-
 ## 使い方
 
 - `prefix + h` で現在のウィンドウを退避します。セッションの最後の1つは退避できません。
@@ -29,7 +23,7 @@ run-shell '~/path/to/tmux-window-park/window-park.tmux'
 
 ## 設定
 
-プラグインを読み込む前に設定を記述し、tmux の設定を再読み込みします。キーを省略すると、`prefix` テーブルで空いている場合に `h` と `H` を使います。キーを明示的に指定すると、読み込み済みの割り当てよりその指定が優先されます。ショートカットを無効にするには、対応する設定値を `none` にします。
+プラグインを読み込む前に以下の設定を記述し、tmux の設定を再読み込みするとショートカットキーや退避先のセッション名などを変更できます。キーを省略すると、`prefix` テーブルで空いている場合に `h` と `H` を使います。ショートカットを無効にするには、対応する設定値を `none` にします。
 
 ```tmux
 set -g @window-park-key 'M-h'
@@ -37,4 +31,4 @@ set -g @window-unpark-key 'M-H'
 set -g @window-park-session '__tmux_window_park'
 ```
 
-退避先の既定値は `__tmux_window_park` です。名前を変える場合は、通常のセッションで使っていない名前を指定してください。すでに退避先のセッションがある場合は、`tmux rename-session` で名前を変更し、設定値も新しい名前に合わせます。
+退避先の既定値は `__tmux_window_park` です。名前を変える場合は、通常のセッションで使っていない名前を指定してください。すでに退避先のセッションがある場合は、`tmux rename-session` で名前を変更し、設定値も新しい名前に合わせてください。

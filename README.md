@@ -14,12 +14,6 @@ With [TPM](https://github.com/tmux-plugins/tpm), add this before the TPM initial
 set -g @plugin 'rk0730/tmux-window-park'
 ```
 
-For a local checkout, add the following line with your checkout path and reload your tmux configuration.
-
-```tmux
-run-shell '~/path/to/tmux-window-park/window-park.tmux'
-```
-
 ## Use
 
 - `prefix + h` parks the current window. A session must keep at least one window.
@@ -29,7 +23,7 @@ The parking session appears in `tmux list-sessions`. Killing it closes its parke
 
 ## Configure
 
-Put options before the plugin loads, then reload the tmux configuration. Omitted key options use `h` and `H` when those keys are free in the prefix table. A key set explicitly takes precedence over a binding already loaded for that key. Set either key option to `none` to disable that shortcut.
+Add the options below before the plugin loads, then reload your tmux configuration to change the shortcuts or the parking session name. If you omit the key options, the plugin uses `h` and `H` when those keys are free in the prefix table. Set either key option to `none` to disable that shortcut.
 
 ```tmux
 set -g @window-park-key 'M-h'
@@ -37,4 +31,4 @@ set -g @window-unpark-key 'M-H'
 set -g @window-park-session '__tmux_window_park'
 ```
 
-The default storage session is `__tmux_window_park`. Pick a name unused by your ordinary sessions. To rename an existing parking session, rename it with `tmux rename-session` and update the option to match.
+The default parking session name is `__tmux_window_park`. Choose a name that your regular sessions do not use. If a parking session already exists, rename it with `tmux rename-session` and update the option to match.
