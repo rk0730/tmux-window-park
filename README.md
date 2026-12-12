@@ -23,12 +23,15 @@ The parking session appears in `tmux list-sessions`. Killing it closes its parke
 
 ## Configure
 
-Add the options below before the plugin loads, then reload your tmux configuration to change the shortcuts or the parking session name. If you omit the key options, the plugin uses `h` and `H` when those keys are free in the prefix table. Set either key option to `none` to disable that shortcut.
+Add the options below before the plugin loads, then reload your tmux configuration. If you omit the key options, the plugin uses `h` and `H` when those keys are free in the prefix table. Set either key option to `none` to disable that shortcut.
 
 ```tmux
 set -g @window-park-key 'M-h'
 set -g @window-unpark-key 'M-H'
 set -g @window-park-session '__tmux_window_park'
+set -g @window-park-renumber 'on'
 ```
 
 The default parking session name is `__tmux_window_park`. Choose a name that your regular sessions do not use. If a parking session already exists, rename it with `tmux rename-session` and update the option to match.
+
+`@window-park-renumber` is `off` by default, so the remaining windows keep their numbers when you park a window. Set it to `on` to renumber the remaining windows in the source session in order after parking.

@@ -23,12 +23,15 @@ set -g @plugin 'rk0730/tmux-window-park'
 
 ## 設定
 
-プラグインを読み込む前に以下の設定を記述し、tmux の設定を再読み込みするとショートカットキーや退避先のセッション名などを変更できます。キーを省略すると、`prefix` テーブルで空いている場合に `h` と `H` を使います。ショートカットを無効にするには、対応する設定値を `none` にします。
+プラグインを読み込む前に以下の設定を記述し、tmux の設定を再読み込みするとtmux-window-parkの設定ができます。キーを省略すると、`prefix` テーブルで空いている場合に `h` と `H` を使います。ショートカットを無効にするには、対応する設定値を `none` にします。
 
 ```tmux
 set -g @window-park-key 'M-h'
 set -g @window-unpark-key 'M-H'
 set -g @window-park-session '__tmux_window_park'
+set -g @window-park-renumber 'on'
 ```
 
 退避先の既定値は `__tmux_window_park` です。名前を変える場合は、通常のセッションで使っていない名前を指定してください。すでに退避先のセッションがある場合は、`tmux rename-session` で名前を変更し、設定値も新しい名前に合わせてください。
+
+`@window-park-renumber` の既定値は `off` で、退避しても残りのウィンドウ番号はそのままです。`on` にすると、退避後に移動元セッションに残ったウィンドウの番号を順番に振り直します。

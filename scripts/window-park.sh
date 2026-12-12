@@ -54,6 +54,9 @@ park_window() {
   fi
 
   tmux move-window -d -s "$current_session:$current_window" -t "$storage_session:" || return 1
+  if [ "$(tmux show-options -gqv @window-park-renumber)" = on ]; then
+    tmux move-window -r -t "$current_session:" || return 1
+  fi
   show_message "Parked in $storage_name"
 }
 
